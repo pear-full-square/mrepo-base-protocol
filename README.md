@@ -3,15 +3,13 @@
 The mrepo protocol protocol: activating and deactivating the protocols an mrepo offers to the outside.
 
 The active protocols are one topic, the `protocols` layer's
-(`/protocols`): its value the document of the active protocols by name,
-an `active-protocols` (`{ protocols: { <name>: protocol-config } }`,
-`haiccing/base-package-protocol`'s type), changed by the update helper
+(`/protocols`): its value an `active-protocols` (`{ protocols: {
+<name>: protocol-config } }`), changed by the update helper
 (`mycelium-topic-folder`'s `update`), a record a change. These two
-actions add and remove a protocol there; the hooks of an mrepo's status
-transitions call them. Nothing gates on activation for now: every
-protocol loaded can be requested (`base-docs-package`,
-`mrepo/protocols`, "Gate"); the record is read by what asks whether one
-is active (`activeOf`: `haicc/goto`'s dispatch). Offered by
+actions add and remove a protocol there, called by the hooks. Nothing
+gates on activation for now (`base-docs-package`, `mrepo/protocols`,
+"Gate"); the record is read by what asks whether one is active
+(`activeOf`: `haicc/goto`'s dispatch). Offered by
 `haiccing/base-package-protocol`.
 
 ## Links
